@@ -4,30 +4,38 @@
 public IServiceProvider ConfigureServices(IServiceCollection services)
 {
    services.AddMvc();
-   services.AddSingleton(options =>
-   {
-       return new RabbitMQBusService(new RabbitMQConfig("amqp://guest:guest@172.0.0.1:5672/"));
-   });
+    services.AddRabbitMQBus("amqp://guest:guest@192.168.0.252:5672/");
+    //OR
+    services.AddRabbitMQBus("amqp://guest:guest@192.168.0.252:5672/", options =>
+    {
+        //关闭网络自动恢复
+        options.AutomaticRecoveryEnabled = false;
+        //开启持久化消息
+        options.Persistence = true;
+    });
 }
 public void Configure(IApplicationBuilder app, IHostingEnvironment env, RabbitMQBusService busService)
 {
    //订阅
-   busService.Subscribe<PersonHandler, Person>("队列名");
+   busService.Subscribe<Person>();
+   //OR
+   busService.AutoSubscribe();
 }
 ~~~
 ### 订阅处理方法
 ~~~ csharp
-public class PersonHandler : IRabbitMQBusHandler<Person>
-{
-    public Task Handle(Person obj)
-    {
-        Console.WriteLine($"收到消息:{obj.Name}");
-        return Task.CompletedTask;
-    }
-}
+[Queue("rabbitmq.bus.dev.test", ExchangeName = "", RoutingKey = "")]
 public class Person
 {
     public string Name { set; get; }
+}
+public class PersonHandler : IRabbitMQBusHandler<Person>
+{
+    public Task Handle(Person message)
+    {
+        Console.WriteLine($"收到消息:{message.Name}");
+        return Task.CompletedTask;
+    }
 }
 ~~~
 ### 发送消息
@@ -43,7 +51,9 @@ public class IndexController : Controller
    [HttpPost]
    public async Task<IActionResult> Send()
    {
-      _rabbit.Publish("队列名", new { Name = "Hello RabbitMQ" });
+      _rabbit.Publish("交换机名","队列名", new { Name = "Hello RabbitMQ" },"路由Key");
+      //OR
+      _rabbit.Publish(new Person{ Name = "Hello RabbitMQ" });
    }
 }
 ~~~
