@@ -18,8 +18,6 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env, RabbitMQ
 {
    //订阅
    busService.Subscribe<Person>();
-   //OR
-   busService.AutoSubscribe();
 }
 ~~~
 ### 订阅处理方法
