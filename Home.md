@@ -1,9 +1,11 @@
+采用autofac进行DI的管理
+安装
 # 使用方法
 ### 在asp.net core中
 ~~~ csharp
 public IServiceProvider ConfigureServices(IServiceCollection services)
 {
-   services.AddMvc();
+    services.AddMvc();
     services.AddRabbitMQBus("amqp://guest:guest@192.168.0.252:5672/");
     //OR
     services.AddRabbitMQBus("amqp://guest:guest@192.168.0.252:5672/", options =>
@@ -12,12 +14,14 @@ public IServiceProvider ConfigureServices(IServiceCollection services)
         options.AutomaticRecoveryEnabled = false;
         //开启持久化消息
         options.Persistence = true;
+        //开启Autofac支持
+        options.AddAutofac(services)
     });
 }
-public void Configure(IApplicationBuilder app, IHostingEnvironment env, RabbitMQBusService busService)
+public void Configure(IApplicationBuilder app, IHostingEnvironment env)
 {
-   //订阅
-   busService.Subscribe<Person>();
+   //true为自动订阅，默认false，则采用之前的订阅方式，注入RabbitMQBusService后使用Subscribe泛型进行订阅
+   app.UseRabbitMQBus(true);
 }
 ~~~
 ### 订阅处理方法
