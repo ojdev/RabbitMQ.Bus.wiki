@@ -1,5 +1,6 @@
 采用autofac进行DI的管理
-安装
+目前仅支持Topic模式
+
 # 使用方法
 ### 在asp.net core中
 ~~~ csharp
