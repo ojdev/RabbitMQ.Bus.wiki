@@ -55,7 +55,7 @@ public class IndexController : Controller
    [HttpPost]
    public async Task<IActionResult> Send()
    {
-      _rabbit.Publish("交换机名","队列名", new { Name = "Hello RabbitMQ" },"路由Key");
+      _rabbit.Publish( new { Name = "Hello RabbitMQ" }, routingKey: "send.message",exchangeName: "dev.ex");
       //OR
       _rabbit.Publish(new Person{ Name = "Hello RabbitMQ" });
    }
