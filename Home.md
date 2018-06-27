@@ -48,8 +48,8 @@ public class PersonHandler : IRabbitMQBusHandler<Person>
 [Route("api/v1/[controller]")]
 public class IndexController : Controller
 {
-   private readonly RabbitMQBusService _rabbit;
-   public IndexController(RabbitMQBusService rabbit)
+   private readonly IRabbitMQBus _rabbit;
+   public IndexController(IRabbitMQBus rabbit)
    {
       _rabbit = rabbit ?? throw new ArgumentNullException(nameof(rabbit));
    }
