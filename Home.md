@@ -15,8 +15,10 @@ public IServiceProvider ConfigureServices(IServiceCollection services)
         options.ClientProvidedName = typeof(Startup).GetTypeInfo().Assembly.GetName().Name;
         //关闭网络自动恢复
         options.AutomaticRecoveryEnabled = false;
-        //开启持久化消息
-        options.Persistence = true;
+        //关闭持久化消息
+        options.Persistence = false;
+        //无消费者时消息重新发送的间隔时间
+        options.NoConsumerMessageRetryInterval = TimeSpan.FromSeconds(3);
         //开启Autofac支持
         options.AddAutofac(services)
     });
