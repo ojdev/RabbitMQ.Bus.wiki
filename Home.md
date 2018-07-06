@@ -20,7 +20,13 @@ public IServiceProvider ConfigureServices(IServiceCollection services)
         //无消费者时消息重新发送的间隔时间
         options.NoConsumerMessageRetryInterval = TimeSpan.FromSeconds(3);
         //开启Autofac支持
-        options.AddAutofac(services)
+        //options.AddAutofac(services);
+        //开启Autofac支持并开启butterfly支持
+        options.AddAutofac(services, butterfly =>
+        {
+            butterfly.CollectorUrl = "http://192.168.0.252:9618";
+            butterfly.Service = AssemblyName;
+        });
     });
 }
 public void Configure(IApplicationBuilder app, IHostingEnvironment env)
