@@ -6,13 +6,14 @@
 ~~~ csharp
 public IServiceProvider ConfigureServices(IServiceCollection services)
 {
+    var AssemblyName = typeof(Startup).GetTypeInfo().Assembly.GetName().Name;
     services.AddMvc();
     services.AddRabbitMQBus("amqp://guest:guest@192.168.0.252:5672/");
     //OR
     services.AddRabbitMQBus("amqp://guest:guest@192.168.0.252:5672/", options =>
     {
         //添加客户端可读名称
-        options.ClientProvidedName = typeof(Startup).GetTypeInfo().Assembly.GetName().Name;
+        options.ClientProvidedName = AssemblyName;
         //关闭网络自动恢复
         options.AutomaticRecoveryEnabled = false;
         //关闭持久化消息
