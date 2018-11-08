@@ -1,3 +1,4 @@
+RabbitMQ.EventBus.AspNetCore[![NuGet version](https://badge.fury.io/nu/RabbitMQ.EventBus.AspNetCore.svg)](https://badge.fury.io/nu/RabbitMQ.EventBus.AspNetCore)
 采用autofac进行DI的管理
 目前仅支持Topic模式
 
