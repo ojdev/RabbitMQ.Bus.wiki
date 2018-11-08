@@ -1,4 +1,5 @@
-RabbitMQ.EventBus.AspNetCore[![NuGet version](https://badge.fury.io/nu/RabbitMQ.EventBus.AspNetCore.svg)](https://badge.fury.io/nu/RabbitMQ.EventBus.AspNetCore)
+## RabbitMQ.EventBus.AspNetCore
+[![NuGet version](https://badge.fury.io/nu/RabbitMQ.EventBus.AspNetCore.svg)](https://badge.fury.io/nu/RabbitMQ.EventBus.AspNetCore)
 
 
 # 使用方法
