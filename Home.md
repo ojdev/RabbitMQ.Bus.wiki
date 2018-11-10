@@ -13,12 +13,22 @@ public IServiceProvider ConfigureServices(IServiceCollection services)
         eventBusOption.ClientProvidedAssembly("RabbitMQEventBusTest");
         eventBusOption.EnableRetryOnFailure(true, 5000, TimeSpan.FromSeconds(30));
     }); 
+    services.AddButterfly(butterfly =>
+    {
+
+        butterfly.CollectorUrl = "http://192.168.0.252:6401";
+        butterfly.Service = "RabbitMQEventBusTest";
+    });
     return services.BuildServiceProvider();
 }
-public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+public void Configure(IApplicationBuilder app, IHostingEnvironment env, IServiceTracer tracer)
 {
-   //自动订阅
-   app.RabbitMQEventBusAutoSubscribe();
+    //自动订阅
+    app.RabbitMQEventBusAutoSubscribe();
+    app.RabbitMQEventBusModule(moduleOptions =>
+    {
+        moduleOptions.AddButterfly(tracer);
+    });
 }
 ~~~
 ### 订阅处理方法
